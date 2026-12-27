@@ -73,10 +73,24 @@ module.exports = {
   pathTitle: 'Cybersecurity certification paths by role',
   pathDescription: 'Suggested certification order for SOC analysts, penetration testers, cloud security engineers, GRC, forensics, privacy, OT and AI security roles.',
   pathIntro: 'Nine common goals, with a suggested order of exams for each and the reason for every step.',
+  // Boxes in the diagrams get darker with the level
+  levelShade: { l1: ['beginner'], l2: ['intermediate', 'specialty'], l3: ['advanced'], l4: ['expert'] },
+  start: {
+    title: 'Where should I start?',
+    ask: 'How much security experience do you have?',
+    arms: [
+      { when: 'None yet', steps: ['cc', 'security-plus', { t: 'Pick a role', s: 'Then follow its path', c: 'key', href: 'pathway.html#roles' }] },
+      { when: 'I work in IT', steps: ['security-plus', { t: 'Pick a role', s: 'Then follow its path', c: 'key', href: 'pathway.html#roles' }] },
+      { when: 'I work in security', steps: [{ t: 'Pick a role', s: 'Skip the entry exams', c: 'key', href: 'pathway.html#roles' }] },
+      { when: 'Five years or more', steps: ['cissp', 'cism'], then: 'Or take a senior exam in <a href="pathway.html#roles">your own field</a>.' },
+    ],
+    note: 'CC needs no experience. CompTIA suggests about two years in IT before Security+. ISC2 asks for five years of paid work for CISSP.',
+  },
+  roadNote: 'Each row is one job. Read it from left to right.',
   paths: [
     { id: 'soc-analyst', name: 'SOC analyst', domains: ['blue-team'], intro: 'From a first security exam to hands-on analyst work.', steps: [['cc', 'An entry point with no experience needed.'], ['security-plus', 'Covers the core knowledge most job ads ask for.'], ['cysa-plus', 'Moves on to detection, vulnerability management and response.'], ['sc-200', 'Adds a real SIEM and XDR toolset, if your employer uses Microsoft.'], ['gcih', 'A deeper incident handling exam for later on.']] },
     { id: 'penetration-tester', name: 'Penetration tester', domains: ['red-team'], intro: 'Practical exams, from a first lab to red team work.', steps: [['ejpt', 'A practical entry exam.'], ['pnpt', 'A full assessment with a written report.'], ['oscp', 'The practical exam that job ads name most often in this field.'], ['osep', 'Evasion and Active Directory work for red teams.']] },
-    { id: 'cloud-security-engineer', name: 'Cloud security engineer', domains: ['cloud'], intro: 'Start vendor-neutral, then pick the provider you work with.', steps: [['ccsk', 'Vendor-neutral cloud security basics.'], ['sc-500', 'The Azure step. It replaced AZ-500 in August 2026.'], ['aws-security', 'The AWS step, if that is your platform.'], ['ccsp', 'A senior vendor-neutral certification.'], ['sc-100', 'Architecture level for Microsoft environments.']] },
+    { id: 'cloud-security-engineer', name: 'Cloud security engineer', domains: ['cloud'], intro: 'Start vendor-neutral, then pick the provider you work with.', either: { 'sc-500': 'If you use Azure', 'aws-security': 'If you use AWS', 'sc-100': 'If you use Azure' }, steps: [['ccsk', 'Vendor-neutral cloud security basics.'], ['sc-500', 'The Azure step. It replaced AZ-500 in August 2026.'], ['aws-security', 'The AWS step, if that is your platform.'], ['ccsp', 'A senior vendor-neutral certification.'], ['sc-100', 'Architecture level for Microsoft environments.']] },
     { id: 'grc', name: 'GRC and audit', domains: ['grc'], intro: 'For audit, risk and compliance work.', steps: [['security-plus', 'Enough technical background to follow the controls you assess.'], ['cgrc', 'Authorization and risk frameworks.'], ['cisa', 'The usual choice for auditors.'], ['crisc', 'The usual choice for risk managers.'], ['cism', 'For people moving into security management.']] },
     { id: 'forensics', name: 'Forensics and incident response', domains: ['dfir'], intro: 'For investigators and responders.', steps: [['security-plus', 'Core knowledge first.'], ['gcfe', 'Windows forensics.'], ['gcfa', 'Memory, timelines and advanced incident response.'], ['gnfa', 'Network evidence.'], ['grem', 'Malware reverse engineering.']] },
     { id: 'privacy', name: 'Privacy professional', domains: ['privacy'], intro: 'Law first, then the program and the technology.', steps: [['cipp-e', 'European law, including GDPR. Choose CIPP/US for US law.'], ['cipm', 'Running a privacy program.'], ['cipt', 'Privacy in technology.'], ['cdpse', 'Privacy engineering, from ISACA.']] },

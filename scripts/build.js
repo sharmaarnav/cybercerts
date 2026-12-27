@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { AUTHOR, esc, page, sitemap } = require('./layout.js');
 const site = require('./site.js');
+const { box, flow, branch, road, fig } = require('./diagram.js');
 const { CERTS } = require('../js/data.js');
 
 const ROOT = path.join(__dirname, '..');
@@ -20,6 +21,8 @@ for (const c of CERTS) {
   if (!site.levels[c.level] || !site.issuers[c.issuer]) throw new Error(`${c.id}: unknown level or issuer`);
 }
 for (const p of site.paths) p.steps.forEach((s) => { if (!byId.has(s[0]) || byId.get(s[0]).status === 'retired') throw new Error(`Path ${p.id}: bad step ${s[0]}`); });
+
+for (const a of site.start.arms) a.steps.forEach((s) => { if (typeof s === 'string' && (!byId.has(s) || byId.get(s).status === 'retired')) throw new Error(`Start chart: bad step ${s}`); });
 
 function write(file, opts) {
   const full = path.join(ROOT, file);
@@ -64,6 +67,29 @@ ${rows(certs, up, opts)}
 </tbody></table></div>`;
 }
 
+// Diagrams. A darker box means a higher level.
+const LEVEL_CLASS = Object.fromEntries(Object.entries(site.levelShade).flatMap(([k, ids]) => ids.map((id) => [id, k])));
+const node = (id, up, small) => ({ t: byId.get(id).code, s: small, c: LEVEL_CLASS[byId.get(id).level], href: up + certPath(byId.get(id)) });
+const levelKey = () => `<ul class="levels" aria-label="Shading">${Object.keys(site.levelShade).map((k) => `<li>${box({ t: site.levelShade[k].map((id) => site.levels[id]).join(' or '), c: k })}</li>`).join('')}</ul>`;
+const pathFlow = (p, up) => p.steps.map(([id]) => node(id, up, p.either && p.either[id] || site.levels[byId.get(id).level]));
+const startChart = (up) => fig(site.start.title, branch(site.start.ask, site.start.arms.map((a) => ({
+  when: a.when, then: a.then, steps: a.steps.map((s) => (typeof s === 'string' ? node(s, up, site.levels[byId.get(s).level]) : s)),
+}))), site.start.note);
+const roadMap = (up) => fig('Every path at a glance', levelKey() + road(site.paths.map((p) => ({ name: p.name, href: `${up}pathway.html#${p.id}`, steps: pathFlow(p, up) }))), site.roadNote, { id: 'roles' });
+
+function aroundChart(c) {
+  const col = (title, ids) => `<div><p>${title}</p>${ids.map((id) => box(node(id, '../', byId.get(id).name === byId.get(id).code ? '' : byId.get(id).name))).join('')}</div>`;
+  const cols = [c.prevCerts.length && col('Often taken before', c.prevCerts), `<div>${box({ t: c.code, s: site.levels[c.level], c: 'key' })}</div>`, c.nextCerts.length && col('Often taken after', c.nextCerts)].filter(Boolean);
+  return cols.length < 2 ? '' : fig(`Where ${c.code} fits`, `<div class="around${cols.length === 2 ? ' two-up' : ''}">${cols.join('')}</div>`, 'A suggested order, not a rule set by the issuer.');
+}
+
+// "25 to 30%" is drawn at its middle and labeled in full
+const share = (w) => { const v = w.match(/\d+/g).map(Number); return v.reduce((a, x) => a + x, 0) / v.length; };
+function topicBars(topics) {
+  const max = Math.max(...topics.map((t) => share(t.weight)));
+  return `<table class="bars"><thead class="vh"><tr><th scope="col">Topic</th><th></th><th scope="col">Share of exam</th></tr></thead><tbody>${topics.map((t) => `<tr><th scope="row">${esc(topicName(t))}</th><td><span class="bar" style="width:${Math.round(share(t.weight) / max * 100)}%"></span></td><td class="num">${esc(t.weight)}</td></tr>`).join('')}</tbody></table><p class="meta">Share of the exam per topic.</p>`;
+}
+
 // One page per certification
 for (const c of CERTS) {
   const gone = c.status === 'retired';
@@ -82,7 +108,7 @@ for (const c of CERTS) {
     ['Valid for', e.validity && esc(e.validity)],
     ['Previously called', c.formerly && esc(c.formerly)],
   ].filter((f) => f[1]);
-  const weighted = c.topics.some((t) => t.weight);
+  const weighted = c.topics.length > 0 && c.topics.every((t) => t.weight);
   const replacements = (c.replacedBy || []).map((id) => byId.get(id));
   const inPaths = site.paths.filter((p) => p.steps.some((s) => s[0] === c.id));
   const has = [e.price && 'cost', (e.questions || e.duration) && 'exam format', c.topics.length && 'topics', 'requirements'].filter(Boolean);
@@ -117,7 +143,8 @@ ${c.checked
     ? `<p class="meta"><span class="tag checked">Checked ${month(c.checked)}.</span> Prices are US list prices and can differ by country. <a href="${esc(c.officialUrl)}" rel="noopener">See ${esc(issuer(c))} for the official page</a>.</p>`
     : `<p class="meta">The exam price, length and pass mark for this one have not been checked against the issuer yet, so they are left out. <a href="${esc(c.officialUrl)}" rel="noopener">See ${esc(issuer(c))} for the official details</a>.</p>`}
 ${c.topics.length ? `<h2>What ${esc(c.code)} ${gone ? 'covered' : 'covers'}</h2>
-${weighted ? `<table><thead><tr><th scope="col">Topic</th><th scope="col" class="num">Share of exam</th></tr></thead><tbody>${c.topics.map((t) => `<tr><td>${esc(topicName(t))}</td><td class="num">${esc(t.weight || '')}</td></tr>`).join('')}</tbody></table>` : `<ul>${c.topics.map((t) => `<li>${esc(topicName(t))}</li>`).join('')}</ul>`}` : ''}
+${weighted ? topicBars(c.topics) : `<ul>${c.topics.map((t) => `<li>${esc(topicName(t))}</li>`).join('')}</ul>`}` : ''}
+${gone ? '' : aroundChart(c)}
 <h2>Who it ${gone ? 'was' : 'is'} for</h2>
 <p>${esc(c.whoIsItFor)}</p>
 ${c.careerRoles.length ? `<p>Related roles: ${esc(list(c.careerRoles))}.</p>` : ''}
@@ -127,8 +154,8 @@ ${c.prerequisites.certs.length ? `<p>Certifications to look at first: ${c.prereq
 </div>
 <aside class="side" aria-label="Related">
 ${gone ? '' : `<h2><label for="progress">Your progress</label></h2><p><select id="progress" data-id="${c.id}"><option value="">Not started</option><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select><br><span class="meta">Saved in this browser only.</span></p>`}
-${c.prevCerts.length ? `<h2>Often taken before</h2><ul>${links(c.prevCerts)}</ul>` : ''}
-${c.nextCerts.length ? `<h2>Often taken after</h2><ul>${links(c.nextCerts)}</ul>` : ''}
+${gone && c.prevCerts.length ? `<h2>Often taken before</h2><ul>${links(c.prevCerts)}</ul>` : ''}
+${gone && c.nextCerts.length ? `<h2>Often taken after</h2><ul>${links(c.nextCerts)}</ul>` : ''}
 ${inPaths.length ? `<h2>In these paths</h2><ul>${inPaths.map((p) => `<li><a href="../pathway.html#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul>` : ''}
 ${domains.length ? `<h2>More like this</h2><ul>${domains.map((d) => `<li><a href="../${d.page}">${esc(d.title)}</a></li>`).join('')}</ul>` : ''}
 </aside></div>`,
@@ -161,10 +188,12 @@ for (const [id, i] of Object.entries(site.issuers)) {
 }
 
 function pathBlock(p, up, tag) {
-  return `<section id="${p.id}"><${tag}>${esc(p.name)}</${tag}><p>${esc(p.intro)}</p><ol class="steps">${p.steps.map(([id, why]) => {
+  return `<section id="${p.id}"><${tag}>${esc(p.name)}</${tag}><p>${esc(p.intro)}</p>
+${fig(`${p.name} path`, flow(pathFlow(p, up)))}
+<div class="table-scroll"><table class="stack"><thead><tr><th scope="col">Exam</th><th scope="col">Why it is here</th><th scope="col">Experience</th><th scope="col">Price</th></tr></thead><tbody>${p.steps.map(([id, why]) => {
     const c = byId.get(id);
-    return `<li><a href="${up}${certPath(c)}"><strong>${esc(c.code)}</strong></a>${sameName(c) && c.name === c.code ? '' : ` ${esc(c.name)}`} ${statusText(c)}<br><span class="meta">${esc(why)}</span></li>`;
-  }).join('')}</ol></section>`;
+    return `<tr><th scope="row"><a href="${up}${certPath(c)}">${esc(c.code)}</a></th><td>${esc(why)} ${statusText(c)}</td><td data-l="Experience">${esc(c.prerequisites.experience)}</td><td data-l="Price" class="nb">${esc(shortPrice(c))}</td></tr>`;
+  }).join('')}</tbody></table></div></section>`;
 }
 
 const options = (map) => Object.entries(map).map(([k, v]) => `<option value="${k}">${esc(v.short || v.name || v)}</option>`).join('');
@@ -217,9 +246,11 @@ write('pathway.html', {
   nav: 'pathway.html',
   crumbs: [[site.name, ''], ['Paths by role', 'pathway.html']],
   scripts: ['js/progress.js'],
-  body: `<div class="two"><div class="read"><h1>${esc(site.pathTitle)}</h1>
+  body: `<div class="two"><div><h1>${esc(site.pathTitle)}</h1>
 <p class="lede">${esc(site.pathIntro)}</p>
-<p>Start at the step that matches your experience. If you already work in the field, skip the entry-level exam. The order is a suggestion from this site, not a rule set by the issuers.</p>
+<p class="read">Start at the step that matches your experience. If you already work in the field, skip the entry-level exam. The order is a suggestion from this site, not a rule set by the issuers.</p>
+${startChart('')}
+${roadMap('')}
 ${site.paths.map((p) => pathBlock(p, '', 'h2')).join('\n')}</div>
 <aside class="side"><h2>Jump to</h2><ul>${site.paths.map((p) => `<li><a href="#${p.id}">${esc(p.name)}</a></li>`).join('')}</ul>
 <div id="mine" hidden><h2>Your list</h2><ul></ul><p><button type="button" class="theme-btn" id="clear">Clear my list</button></p></div></aside></div>`,
@@ -244,6 +275,7 @@ write('index.html', {
   body: `<h1>${esc(site.homeH1)}</h1>
 <p class="lede">${esc(site.homeIntro(live.length))}</p>
 <form class="search" action="explore.html" role="search"><input type="search" name="q" aria-label="Search certifications" placeholder="${esc(site.example)}"><button class="btn">Search</button></form>
+${startChart('')}
 <div class="two"><div>
 <h2>Paths by role</h2>
 <div class="table-scroll"><table class="stack"><thead><tr><th scope="col">Goal</th><th scope="col">Suggested order</th></tr></thead><tbody>${site.paths.map((p) => `<tr><th scope="row"><a href="pathway.html#${p.id}">${esc(p.name)}</a></th><td>${p.steps.map(([id]) => `<a href="${certPath(byId.get(id))}">${esc(byId.get(id).code)}</a>`).join(', ')}</td></tr>`).join('')}</tbody></table></div>

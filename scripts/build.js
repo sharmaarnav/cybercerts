@@ -142,7 +142,7 @@ function hub(file, h1, title, intro, certs, extra = '') {
   const names = cur.slice(0, 5).map((c) => c.code);
   write(file, {
     title: `${title} | ${site.name}`,
-    description: `${n(cur.length, 'current certification')} compared by level and price, including ${list(names.slice(0, 4))}. Retired exams are marked.`,
+    description: `${n(cur.length, 'current certification')} compared by level and price, including ${list(names.slice(0, names.slice(0, 4).join().length > 85 ? 2 : 4))}. Retired exams are marked.`,
     nav: 'explore.html',
     crumbs: [[site.name, ''], ['All certifications', 'explore.html'], [h1, file]],
     schema: [{ '@type': 'CollectionPage', name: h1, url: site.base + file, mainEntity: { '@type': 'ItemList', numberOfItems: cur.length, itemListElement: cur.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: fullName(c), url: site.base + certPath(c) })) } }],

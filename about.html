@@ -1,114 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>About – CyberCerts</title>
-<meta name="description" content="What CyberCerts is, how to use its certification explorer and pathway builder, and which security domains it covers.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About CyberCerts: how the data is checked</title>
+<meta name="description" content="Who runs CyberCerts, where the exam details come from, what &quot;checked&quot; means, and how to report a mistake.">
 <link rel="canonical" href="https://cybercerts.arnav.au/about.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<link rel="stylesheet" href="css/styles.css?v=6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CyberCerts">
+<meta property="og:title" content="About CyberCerts: how the data is checked">
+<meta property="og:description" content="Who runs CyberCerts, where the exam details come from, what &quot;checked&quot; means, and how to report a mistake.">
+<meta property="og:url" content="https://cybercerts.arnav.au/about.html">
+<meta property="og:image" content="https://cybercerts.arnav.au/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","name":"About CyberCerts","url":"https://cybercerts.arnav.au/about.html","author":{"@type":"Person","name":"Arnav Sharma","url":"https://arnav.au/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CyberCerts","item":"https://cybercerts.arnav.au/"},{"@type":"ListItem","position":2,"name":"About","item":"https://cybercerts.arnav.au/about.html"}]}]}</script>
 </head>
-<body class="dark-mode">
-<nav class="navbar">
-  <div class="nav-container">
-    <a href="index.html" class="nav-logo"><i class="fas fa-shield-halved"></i><span>CyberCerts</span></a>
-    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="index.html" class="nav-link">Home</a></li>
-      <li><a href="explore.html" class="nav-link">Explore</a></li>
-      <li><a href="pathway.html" class="nav-link">Pathway</a></li>
-      <li><a href="about.html" class="nav-link active">About</a></li>
-    </ul>
-    <button class="theme-toggle" aria-label="Toggle theme" id="themeToggle"><i class="fas fa-moon"></i></button>
-  </div>
-</nav>
-
-<main class="about-main">
-  <div class="container">
-    <div class="about-hero reveal">
-      <h1>About <span class="gradient-text">CyberCerts</span></h1>
-      <p class="about-lead">Your comprehensive guide to navigating the cybersecurity certification landscape.</p>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-card reveal">
-        <div class="about-card-icon">🎯</div>
-        <h2>Our Mission</h2>
-        <p>CyberCerts was built to help security professionals at every stage of their career make informed decisions about which certifications to pursue. With over 170 certifications across 13 domains, the landscape can be overwhelming — we make it navigable.</p>
-      </div>
-
-      <div class="about-card reveal">
-        <div class="about-card-icon">📊</div>
-        <h2>What We Cover</h2>
-        <ul class="about-list">
-          <li>170+ certifications across 13 security domains</li>
-          <li>All major issuers: ISC2, ISACA, CompTIA, EC-Council, GIAC/SANS, OffSec, and more</li>
-          <li>Emerging AI Security certifications</li>
-          <li>ICS/OT, Privacy, Cloud, and vendor-specific paths</li>
-          <li>Salary data and career role mapping</li>
-        </ul>
-      </div>
-
-      <div class="about-card reveal">
-        <div class="about-card-icon">🛣️</div>
-        <h2>How to Use CyberCerts</h2>
-        <ol class="about-list numbered">
-          <li><strong>Discover:</strong> Use the 3-step finder on the homepage to get personalized recommendations</li>
-          <li><strong>Explore:</strong> Browse and filter all certifications by domain, level, and issuer</li>
-          <li><strong>Plan:</strong> Build your visual pathway and track your progress</li>
-          <li><strong>Deep Dive:</strong> View detailed pages for each certification with exam info, salary data, and resources</li>
-        </ol>
-      </div>
-
-      <div class="about-card reveal">
-        <div class="about-card-icon">⚠️</div>
-        <h2>Disclaimer</h2>
-        <p>Certification details including exam costs, question counts, and passing scores change frequently. Always verify current information directly with the certification issuer before registering for an exam. Salary ranges are approximate figures based on general market data.</p>
-      </div>
-    </div>
-
-    <div class="about-domains reveal">
-      <h2>Security Domains Covered</h2>
-      <div class="domain-chips">
-        <span class="domain-chip" style="background:#00ff4122;color:#00ff41;border:1px solid #00ff4144">🛡️ Blue Team / SOC</span>
-        <span class="domain-chip" style="background:#ff3e3e22;color:#ff3e3e;border:1px solid #ff3e3e44">⚔️ Red Team / Pentesting</span>
-        <span class="domain-chip" style="background:#0080ff22;color:#0080ff;border:1px solid #0080ff44">☁️ Cloud Security</span>
-        <span class="domain-chip" style="background:#9d4edd22;color:#9d4edd;border:1px solid #9d4edd44">📋 GRC & Compliance</span>
-        <span class="domain-chip" style="background:#ff6b3522;color:#ff6b35;border:1px solid #ff6b3544">🔍 DFIR</span>
-        <span class="domain-chip" style="background:#00f5ff22;color:#00f5ff;border:1px solid #00f5ff44">🤖 AI Security</span>
-        <span class="domain-chip" style="background:#ffd70022;color:#ffd700;border:1px solid #ffd70044">🏭 ICS/OT</span>
-        <span class="domain-chip" style="background:#ff69b422;color:#ff69b4;border:1px solid #ff69b444">🔒 Privacy</span>
-        <span class="domain-chip" style="background:#20c99722;color:#20c997;border:1px solid #20c99744">💻 Application Security</span>
-        <span class="domain-chip" style="background:#fd7e1422;color:#fd7e14;border:1px solid #fd7e1444">🕵️ Threat Intelligence</span>
-        <span class="domain-chip" style="background:#e83e8c22;color:#e83e8c;border:1px solid #e83e8c44">🦠 Malware Analysis</span>
-        <span class="domain-chip" style="background:#6c757d22;color:#adb5bd;border:1px solid #6c757d44">👔 Management</span>
-      </div>
-    </div>
-
-    <div class="about-cta reveal">
-      <h2>Start Your Journey</h2>
-      <p>Ready to plan your cybersecurity certification path?</p>
-      <div class="cta-buttons">
-        <a href="explore.html" class="btn btn-primary">Explore Certifications</a>
-        <a href="pathway.html" class="btn btn-outline">Build Your Pathway</a>
-      </div>
-    </div>
-  </div>
-</main>
-
-<footer class="footer">
-  <div class="container">
-    <div class="footer-bottom">
-      <p>&copy; 2026 CyberCerts. Exam details may change — always verify with the official issuer.</p>
-      <nav aria-label="Footer navigation"><a href="index.html">Home</a> · <a href="explore.html">Explore</a> · <a href="pathway.html">Pathway</a> · <a href="about.html">About</a></nav>
-    </div>
-  </div>
-</footer>
-
-<script src="js/data.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="./">CyberCerts <small>by Arnav Sharma</small></a>
+<nav class="site-nav" aria-label="Main"><a href="explore.html">All certifications</a><a href="pathway.html">Paths by role</a><a href="changes.html">Retired and replaced</a><a href="about.html" aria-current="page">About</a></nav>
+<button class="theme-btn" type="button" hidden>Dark mode</button>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">CyberCerts</a> / About</nav>
+<div class="read"><h1>About CyberCerts</h1><p class="lede">A reference list of cybersecurity certifications. It is free and needs no account.</p>
+<h2>What is in the list</h2><p>154 certifications you can take now, and 26 retired ones that still show up in job ads and study plans. A certification is listed only when its issuer names it.</p>
+<h2>What "checked" means</h2><p>A page marked "Checked December 2026" was compared with the issuer's own page or, for some CompTIA, Palo Alto Networks, Splunk and Fortinet prices, with a recent training provider's page. 128 of the 180 entries are in that state. For the rest, the price, length and pass mark are left out until they have been checked.</p>
+<h2>Things to keep in mind</h2><ul><li>Prices are US list prices, before tax. They differ by country.</li><li>Levels and suggested paths are this site's opinion. Issuers use their own terms.</li><li>There are no salary figures, because we have no source for them that holds across countries.</li><li>There are no affiliate links or paid listings.</li></ul>
+<h2>Who runs it</h2><p><a href="https://arnav.au/aboutme/">Arnav Sharma</a>, a cybersecurity architect who writes about cloud, identity and AI security at <a href="https://arnav.au/">arnav.au</a>. If something is wrong or out of date, use the <a href="https://arnav.au/contact/">contact page</a>.</p></div>
+</div></main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><p><a href="https://arnav.au/">Arnav Sharma</a> runs CyberCerts. It is independent of every certification body listed here. Names and trademarks belong to their owners.</p><p>Exam details change, so confirm them with the issuer before you pay.</p></div>
+<div><h2>More tools from arnav.au</h2><ul><li><a href="https://cloudcerts.arnav.au/">CloudCerts</a>: Azure, AWS and Google Cloud exams</li><li><a href="https://aisecrisks.arnav.au/">AI Security Risks</a>: AI risk register mapped to frameworks</li><li><a href="https://aisecurity.arnav.au/">AI Security Layers</a>: securing the AI stack, layer by layer</li><li><a href="https://learnai.arnav.au/">Learn AI</a>: AI explained, with a glossary</li><li><a href="https://secframe.arnav.au/">SecFrame</a>: security framework explorer</li><li><a href="https://secpolicy.arnav.au/">SecPolicy</a>: security policy templates</li><li><a href="https://secposture.arnav.au/">SecPosture</a>: security posture self-assessment</li></ul></div>
+</div></footer>
 </body>
 </html>

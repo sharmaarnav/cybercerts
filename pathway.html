@@ -1,170 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pathway Builder – CyberCerts</title>
-  <meta name="description" content="Build a cybersecurity certification pathway from your experience, target domain and preferred provider, from entry-level exams to advanced credentials.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=6">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity certification paths by role | CyberCerts</title>
+<meta name="description" content="Suggested certification order for SOC analysts, penetration testers, cloud security engineers, GRC, forensics, privacy, OT and AI security roles.">
+<link rel="canonical" href="https://cybercerts.arnav.au/pathway.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CyberCerts">
+<meta property="og:title" content="Cybersecurity certification paths by role | CyberCerts">
+<meta property="og:description" content="Suggested certification order for SOC analysts, penetration testers, cloud security engineers, GRC, forensics, privacy, OT and AI security roles.">
+<meta property="og:url" content="https://cybercerts.arnav.au/pathway.html">
+<meta property="og:image" content="https://cybercerts.arnav.au/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CyberCerts","item":"https://cybercerts.arnav.au/"},{"@type":"ListItem","position":2,"name":"Paths by role","item":"https://cybercerts.arnav.au/pathway.html"}]}]}</script>
 </head>
-<body class="dark-mode">
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="index.html" class="nav-logo"><i class="fas fa-shield-halved"></i><span>CyberCerts</span></a>
-      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="index.html" class="nav-link">Home</a></li>
-        <li><a href="explore.html" class="nav-link">Explore</a></li>
-        <li><a href="pathway.html" class="nav-link active">Pathway</a></li>
-        <li><a href="about.html" class="nav-link">About</a></li>
-      </ul>
-      <button class="theme-toggle" aria-label="Toggle theme" id="themeToggle"><i class="fas fa-moon"></i></button>
-    </div>
-  </nav>
-
-  <main class="pathway-main">
-    <div class="container">
-      <div class="page-header reveal">
-        <h1>Pathway Builder</h1>
-        <p>Build your personalized certification roadmap</p>
-      </div>
-
-      <!-- Wizard -->
-      <div class="wizard-card reveal">
-        <div class="wizard-steps" role="list" aria-label="Wizard steps">
-          <div class="wizard-step active" data-step="1" role="listitem">
-            <span class="wizard-step-num">1</span>
-            <span class="wizard-step-label">Experience</span>
-          </div>
-          <div class="wizard-step" data-step="2" role="listitem">
-            <span class="wizard-step-num">2</span>
-            <span class="wizard-step-label">Domain</span>
-          </div>
-          <div class="wizard-step" data-step="3" role="listitem">
-            <span class="wizard-step-num">3</span>
-            <span class="wizard-step-label">Provider</span>
-          </div>
-        </div>
-
-        <div class="wizard-panel active" id="wizardPanel1">
-          <h3>What is your current experience level?</h3>
-          <div class="option-grid">
-            <button class="option-btn" data-value="student" aria-label="Student">
-              <i class="fas fa-graduation-cap"></i><span>Student / No Experience</span>
-            </button>
-            <button class="option-btn" data-value="beginner" aria-label="IT Beginner">
-              <i class="fas fa-seedling"></i><span>IT Beginner (0–1 yr)</span>
-            </button>
-            <button class="option-btn" data-value="professional" aria-label="IT Professional">
-              <i class="fas fa-laptop-code"></i><span>IT Professional (2–4 yr)</span>
-            </button>
-            <button class="option-btn" data-value="senior" aria-label="Senior IT">
-              <i class="fas fa-user-tie"></i><span>Senior IT (5+ yr)</span>
-            </button>
-            <button class="option-btn" data-value="specialist" aria-label="Security Specialist">
-              <i class="fas fa-shield-alt"></i><span>Security Specialist</span>
-            </button>
-            <button class="option-btn" data-value="executive" aria-label="Manager/Executive">
-              <i class="fas fa-briefcase"></i><span>Manager / Executive</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="wizard-panel" id="wizardPanel2">
-          <h3>Which security domain interests you?</h3>
-          <div class="option-grid domain-grid">
-            <button class="option-btn" data-value="blue-team"><i class="fas fa-shield-alt" style="color:#00ff41"></i><span>Blue Team / SOC</span></button>
-            <button class="option-btn" data-value="red-team"><i class="fas fa-user-secret" style="color:#ff3e3e"></i><span>Penetration Testing</span></button>
-            <button class="option-btn" data-value="cloud"><i class="fas fa-cloud" style="color:#0080ff"></i><span>Cloud Security</span></button>
-            <button class="option-btn" data-value="dfir"><i class="fas fa-magnifying-glass" style="color:#ff6b35"></i><span>Digital Forensics</span></button>
-            <button class="option-btn" data-value="grc"><i class="fas fa-balance-scale" style="color:#9d4edd"></i><span>GRC / Compliance</span></button>
-            <button class="option-btn" data-value="appsec"><i class="fas fa-code" style="color:#0080ff"></i><span>AppSec</span></button>
-            <button class="option-btn" data-value="privacy"><i class="fas fa-lock" style="color:#ff69b4"></i><span>Privacy</span></button>
-            <button class="option-btn" data-value="ics-ot"><i class="fas fa-industry" style="color:#ffd700"></i><span>ICS / OT</span></button>
-            <button class="option-btn" data-value="management"><i class="fas fa-sitemap" style="color:#20c997"></i><span>Management</span></button>
-            <button class="option-btn" data-value="threat-intel"><i class="fas fa-crosshairs" style="color:#20c997"></i><span>Threat Intelligence</span></button>
-            <button class="option-btn" data-value="ai-security"><i class="fas fa-robot" style="color:#00f5ff"></i><span>AI Security <span class="new-badge">NEW</span></span></button>
-            <button class="option-btn" data-value="vendor"><i class="fas fa-server" style="color:#adb5bd"></i><span>Vendor-Specific</span></button>
-          </div>
-        </div>
-
-        <div class="wizard-panel" id="wizardPanel3">
-          <h3>Any provider preference? <span class="optional">(Optional)</span></h3>
-          <div class="option-grid provider-grid">
-            <button class="option-btn selected" data-value="all">All</button>
-            <button class="option-btn" data-value="isc2">ISC2</button>
-            <button class="option-btn" data-value="isaca">ISACA</button>
-            <button class="option-btn" data-value="comptia">CompTIA</button>
-            <button class="option-btn" data-value="microsoft">Microsoft</button>
-            <button class="option-btn" data-value="aws">AWS</button>
-            <button class="option-btn" data-value="gcp">Google Cloud</button>
-            <button class="option-btn" data-value="cisco">Cisco</button>
-            <button class="option-btn" data-value="giac">GIAC/SANS</button>
-            <button class="option-btn" data-value="offsec">OffSec</button>
-          </div>
-        </div>
-
-        <div class="wizard-footer">
-          <button class="btn btn-ghost" id="wizardPrevBtn" style="display:none" aria-label="Back">
-            <i class="fas fa-arrow-left"></i> Back
-          </button>
-          <button class="btn btn-primary" id="wizardNextBtn" aria-label="Next step">
-            Next <i class="fas fa-arrow-right"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Progress Dashboard -->
-      <div class="progress-dashboard reveal" id="progressDashboard">
-        <h2>Your Progress Dashboard</h2>
-        <p>Track your certification journey across all pathways</p>
-        <div id="progressTrackers"></div>
-      </div>
-
-      <!-- Pathway Display -->
-      <div class="pathway-display" id="pathwayDisplay" hidden>
-        <div class="pathway-display-header">
-          <h2 id="pathwayTitle">Your Recommended Pathway</h2>
-          <div class="pathway-display-actions">
-            <button class="btn btn-ghost btn-sm" id="exportPathway" aria-label="Export pathway as text">
-              <i class="fas fa-download"></i> Export
-            </button>
-            <button class="btn btn-ghost btn-sm" id="resetPathway" aria-label="Start over">
-              <i class="fas fa-redo"></i> Reset
-            </button>
-          </div>
-        </div>
-
-        <!-- Visual pathway graph -->
-        <div class="pathway-graph" id="pathwayGraph" role="list" aria-label="Certification pathway steps">
-          <!-- Cert nodes rendered by JS -->
-        </div>
-
-        <!-- Cert detail panel (slide-in) -->
-        <aside class="cert-panel" id="certPanel" aria-label="Certification details" hidden>
-          <button class="cert-panel-close" id="closeCertPanel" aria-label="Close panel">
-            <i class="fas fa-times"></i>
-          </button>
-          <div class="cert-panel-content" id="certPanelContent"></div>
-        </aside>
-      </div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <p>&copy; 2026 CyberCerts. Exam details may change — always verify with the official issuer.</p>
-        <nav aria-label="Footer navigation"><a href="index.html">Home</a> · <a href="explore.html">Explore</a> · <a href="pathway.html">Pathway</a> · <a href="about.html">About</a></nav>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/data.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
-  <script src="js/pathway.js?v=6"></script>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="./">CyberCerts <small>by Arnav Sharma</small></a>
+<nav class="site-nav" aria-label="Main"><a href="explore.html">All certifications</a><a href="pathway.html" aria-current="page">Paths by role</a><a href="changes.html">Retired and replaced</a><a href="about.html">About</a></nav>
+<button class="theme-btn" type="button" hidden>Dark mode</button>
+</div></header>
+<main id="main"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">CyberCerts</a> / Paths by role</nav>
+<div class="two"><div class="read"><h1>Cybersecurity certification paths by role</h1>
+<p class="lede">Nine common goals, with a suggested order of exams for each and the reason for every step.</p>
+<p>Start at the step that matches your experience. If you already work in the field, skip the entry-level exam. The order is a suggestion from this site, not a rule set by the issuers.</p>
+<section id="soc-analyst"><h2>SOC analyst</h2><p>From a first security exam to hands-on analyst work.</p><ol class="steps"><li><a href="cert/cc.html"><strong>CC</strong></a> Certified in Cybersecurity <br><span class="meta">An entry point with no experience needed.</span></li><li><a href="cert/security-plus.html"><strong>Security+</strong></a> CompTIA Security+ <br><span class="meta">Covers the core knowledge most job ads ask for.</span></li><li><a href="cert/cysa-plus.html"><strong>CySA+</strong></a> CompTIA CySA+ <br><span class="meta">Moves on to detection, vulnerability management and response.</span></li><li><a href="cert/sc-200.html"><strong>SC-200</strong></a> Microsoft Security Operations Analyst <br><span class="meta">Adds a real SIEM and XDR toolset, if your employer uses Microsoft.</span></li><li><a href="cert/gcih.html"><strong>GCIH</strong></a> GIAC Certified Incident Handler <br><span class="meta">A deeper incident handling exam for later on.</span></li></ol></section>
+<section id="penetration-tester"><h2>Penetration tester</h2><p>Practical exams, from a first lab to red team work.</p><ol class="steps"><li><a href="cert/ejpt.html"><strong>eJPT</strong></a> INE Junior Penetration Tester <br><span class="meta">A practical entry exam.</span></li><li><a href="cert/pnpt.html"><strong>PNPT</strong></a> Practical Network Penetration Tester <br><span class="meta">A full assessment with a written report.</span></li><li><a href="cert/oscp.html"><strong>OSCP+</strong></a> OffSec Certified Professional <br><span class="meta">The practical exam that job ads name most often in this field.</span></li><li><a href="cert/osep.html"><strong>OSEP</strong></a> OffSec Experienced Penetration Tester <br><span class="meta">Evasion and Active Directory work for red teams.</span></li></ol></section>
+<section id="cloud-security-engineer"><h2>Cloud security engineer</h2><p>Start vendor-neutral, then pick the provider you work with.</p><ol class="steps"><li><a href="cert/ccsk.html"><strong>CCSK</strong></a> Certificate of Cloud Security Knowledge <br><span class="meta">Vendor-neutral cloud security basics.</span></li><li><a href="cert/sc-500.html"><strong>SC-500</strong></a> Microsoft Cloud and AI Security Engineer Associate <br><span class="meta">The Azure step. It replaced AZ-500 in August 2026.</span></li><li><a href="cert/aws-security.html"><strong>SCS-C03</strong></a> AWS Certified Security - Specialty <br><span class="meta">The AWS step, if that is your platform.</span></li><li><a href="cert/ccsp.html"><strong>CCSP</strong></a> Certified Cloud Security Professional <br><span class="meta">A senior vendor-neutral certification.</span></li><li><a href="cert/sc-100.html"><strong>SC-100</strong></a> Microsoft Cybersecurity Architect <br><span class="meta">Architecture level for Microsoft environments.</span></li></ol></section>
+<section id="grc"><h2>GRC and audit</h2><p>For audit, risk and compliance work.</p><ol class="steps"><li><a href="cert/security-plus.html"><strong>Security+</strong></a> CompTIA Security+ <br><span class="meta">Enough technical background to follow the controls you assess.</span></li><li><a href="cert/cgrc.html"><strong>CGRC</strong></a> Certified in Governance, Risk and Compliance <br><span class="meta">Authorization and risk frameworks.</span></li><li><a href="cert/cisa.html"><strong>CISA</strong></a> Certified Information Systems Auditor <br><span class="meta">The usual choice for auditors.</span></li><li><a href="cert/crisc.html"><strong>CRISC</strong></a> Certified in Risk and Information Systems Control <br><span class="meta">The usual choice for risk managers.</span></li><li><a href="cert/cism.html"><strong>CISM</strong></a> Certified Information Security Manager <br><span class="meta">For people moving into security management.</span></li></ol></section>
+<section id="forensics"><h2>Forensics and incident response</h2><p>For investigators and responders.</p><ol class="steps"><li><a href="cert/security-plus.html"><strong>Security+</strong></a> CompTIA Security+ <br><span class="meta">Core knowledge first.</span></li><li><a href="cert/gcfe.html"><strong>GCFE</strong></a> GIAC Certified Forensic Examiner <br><span class="meta">Windows forensics.</span></li><li><a href="cert/gcfa.html"><strong>GCFA</strong></a> GIAC Certified Forensic Analyst <br><span class="meta">Memory, timelines and advanced incident response.</span></li><li><a href="cert/gnfa.html"><strong>GNFA</strong></a> GIAC Network Forensic Analyst <br><span class="meta">Network evidence.</span></li><li><a href="cert/grem.html"><strong>GREM</strong></a> GIAC Reverse Engineering Malware <br><span class="meta">Malware reverse engineering.</span></li></ol></section>
+<section id="privacy"><h2>Privacy professional</h2><p>Law first, then the program and the technology.</p><ol class="steps"><li><a href="cert/cipp-e.html"><strong>CIPP/E</strong></a> Certified Information Privacy Professional/Europe <br><span class="meta">European law, including GDPR. Choose CIPP/US for US law.</span></li><li><a href="cert/cipm.html"><strong>CIPM</strong></a> Certified Information Privacy Manager <br><span class="meta">Running a privacy program.</span></li><li><a href="cert/cipt.html"><strong>CIPT</strong></a> Certified Information Privacy Technologist <br><span class="meta">Privacy in technology.</span></li><li><a href="cert/cdpse.html"><strong>CDPSE</strong></a> Certified Data Privacy Solutions Engineer <br><span class="meta">Privacy engineering, from ISACA.</span></li></ol></section>
+<section id="ot-security"><h2>OT and ICS security</h2><p>For industrial and critical infrastructure environments.</p><ol class="steps"><li><a href="cert/security-plus.html"><strong>Security+</strong></a> CompTIA Security+ <br><span class="meta">Core knowledge first.</span></li><li><a href="cert/gicsp.html"><strong>GICSP</strong></a> Global Industrial Cyber Security Professional <br><span class="meta">Joins IT, engineering and security.</span></li><li><a href="cert/isa-62443.html"><strong>ISA/IEC 62443</strong></a> ISA/IEC 62443 Cybersecurity Certificate Program <br><span class="meta">The main industrial security standard.</span></li><li><a href="cert/grid.html"><strong>GRID</strong></a> GIAC Response and Industrial Defense <br><span class="meta">Incident response in industrial networks.</span></li></ol></section>
+<section id="ai-security"><h2>AI security</h2><p>This field is new, so expect the options to keep changing.</p><ol class="steps"><li><a href="cert/security-plus.html"><strong>Security+</strong></a> CompTIA Security+ <br><span class="meta">Security basics come first.</span></li><li><a href="cert/secai-plus.html"><strong>SecAI+</strong></a> CompTIA SecAI+ <br><span class="meta">Vendor-neutral, from CompTIA.</span></li><li><a href="cert/gaips.html"><strong>GAIPS</strong></a> GIAC AI Platform Security <br><span class="meta">Securing generative AI applications.</span></li><li><a href="cert/caisp.html"><strong>CAISP</strong></a> Certified AI Security Professional <br><span class="meta">A six-hour practical exam.</span></li><li><a href="cert/aaism.html"><strong>AAISM</strong></a> Advanced in AI Security Management <br><span class="meta">For managers who already hold CISM or CISSP.</span></li></ol></section>
+<section id="ciso"><h2>Security manager and CISO</h2><p>For experienced staff moving into leadership.</p><ol class="steps"><li><a href="cert/cissp.html"><strong>CISSP</strong></a> Certified Information Systems Security Professional <br><span class="meta">Broad coverage, with five years of experience required.</span></li><li><a href="cert/cism.html"><strong>CISM</strong></a> Certified Information Security Manager <br><span class="meta">Security program management.</span></li><li><a href="cert/cciso.html"><strong>CCISO</strong></a> Certified Chief Information Security Officer <br><span class="meta">Aimed at executives.</span></li></ol></section></div>
+<aside class="side"><h2>Jump to</h2><ul><li><a href="#soc-analyst">SOC analyst</a></li><li><a href="#penetration-tester">Penetration tester</a></li><li><a href="#cloud-security-engineer">Cloud security engineer</a></li><li><a href="#grc">GRC and audit</a></li><li><a href="#forensics">Forensics and incident response</a></li><li><a href="#privacy">Privacy professional</a></li><li><a href="#ot-security">OT and ICS security</a></li><li><a href="#ai-security">AI security</a></li><li><a href="#ciso">Security manager and CISO</a></li></ul>
+<div id="mine" hidden><h2>Your list</h2><ul></ul><p><button type="button" class="theme-btn" id="clear">Clear my list</button></p></div></aside></div>
+</div></main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><p><a href="https://arnav.au/">Arnav Sharma</a> runs CyberCerts. It is independent of every certification body listed here. Names and trademarks belong to their owners.</p><p>Exam details change, so confirm them with the issuer before you pay.</p></div>
+<div><h2>More tools from arnav.au</h2><ul><li><a href="https://cloudcerts.arnav.au/">CloudCerts</a>: Azure, AWS and Google Cloud exams</li><li><a href="https://aisecrisks.arnav.au/">AI Security Risks</a>: AI risk register mapped to frameworks</li><li><a href="https://aisecurity.arnav.au/">AI Security Layers</a>: securing the AI stack, layer by layer</li><li><a href="https://learnai.arnav.au/">Learn AI</a>: AI explained, with a glossary</li><li><a href="https://secframe.arnav.au/">SecFrame</a>: security framework explorer</li><li><a href="https://secpolicy.arnav.au/">SecPolicy</a>: security policy templates</li><li><a href="https://secposture.arnav.au/">SecPosture</a>: security posture self-assessment</li></ul></div>
+</div></footer>
+<script src="js/progress.js" defer></script>
 </body>
 </html>

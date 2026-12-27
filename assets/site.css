@@ -113,3 +113,8 @@ main{padding-top:1.5rem}
 .ticks label{display:flex;gap:.7rem;padding:.35rem 0;color:var(--ink);font-size:1rem;line-height:1.45;border-top:1px solid var(--rule)}
 .ticks input{flex:none;margin-top:.2rem}
 @media(max-width:620px){.facts.wide{grid-template-columns:1fr}}
+.facts .row{display:contents}
+.letters{display:flex;flex-wrap:wrap;gap:.1rem .2rem;margin:0 0 1rem}
+.letters a{padding:.3rem .5rem;font-family:var(--mono)}
+h2.term{font-size:1.15rem;margin:1.8em 0 .3em}
+h2.term~p{margin-bottom:.5em}

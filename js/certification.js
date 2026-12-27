@@ -29,6 +29,21 @@ function setProgressC(id, val) {
   try { localStorage.setItem('ccProgress', JSON.stringify(p)); } catch(e) {}
 }
 
+// Search engines read these from the rendered page: every certification shares one HTML file.
+function setCertMeta(cert) {
+  var text = cert.description || '';
+  if (text.length > 160) text = text.slice(0, 158).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '') + '…';
+  var desc = document.createElement('meta');
+  desc.name = 'description';
+  desc.content = text;
+  document.head.appendChild(desc);
+
+  var canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  canonical.href = 'https://cybercerts.arnav.au/certification.html?id=' + encodeURIComponent(cert.id);
+  document.head.appendChild(canonical);
+}
+
 function initCertPage() {
   var params = new URLSearchParams(window.location.search);
   var id = params.get('id');
@@ -47,6 +62,7 @@ function initCertPage() {
   if (contentEl) contentEl.hidden = false;
 
   document.title = cert.name + ' | CyberCerts';
+  setCertMeta(cert);
 
   var domain = cert.domains && cert.domains[0] || 'vendor';
   var accent = dColorC(domain);
